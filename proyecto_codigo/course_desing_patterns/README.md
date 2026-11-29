@@ -46,19 +46,27 @@ Certainly, here are the improved and corrected steps for your API endpoints:
 
 # Endpoints
 
-## Authentication flow
+## Flujo de autenticación
 
-Send a `POST` request to `/auth` with the demo credentials `student` and
-`desingp` to receive the demo token. Include that token in the `Authorization`
-header for product, category, and favorite endpoints. Requests without the
-token or with a different value receive HTTP `401`. This hard-coded token is
-only for the exercise and is not suitable for production use.
+Envía una solicitud `POST` a `/auth` con las credenciales de demostración
+`student` y `desingp` para recibir el token. Inclúyelo en el encabezado
+`Authorization` al consultar los endpoints de productos, categorías y
+favoritos. Las solicitudes sin token o con un valor diferente reciben el
+código HTTP `401`. Este token está definido directamente en el código y solo
+debe usarse en este ejercicio; no es adecuado para producción.
 
-## Category operations
+## Operaciones de categorías
 
-Category creation checks the `name` field of existing category records before
-adding a new one. Category deletion registers and parses the required `name`
-argument once, then removes the matching category by that name.
+Antes de crear una categoría, se compara su campo `name` con el de las
+categorías existentes para evitar duplicados. Para eliminar una categoría, se
+registra y procesa una sola vez el argumento obligatorio `name`, y se elimina
+la categoría que coincide con ese nombre.
+
+## Almacenamiento de favoritos
+
+Los favoritos se almacenan en la colección `favorites` de `db.json`. La
+conexión a la base de datos puede actualizar y guardar esa colección al eliminar
+un favorito, conservando los productos y las categorías del mismo archivo.
 
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
