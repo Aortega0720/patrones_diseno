@@ -1,20 +1,17 @@
 from flask_restful import Resource, reqparse
-import json
 from flask import request
 from utils.auth import token_required
 from utils.identifiers import next_id
-from utils.repositories import ProductRepository
+from utils.repository_factory import RepositoryFactory
 
 class ProductsResource(Resource):
     def __init__(self):
        
-        self.repository = ProductRepository('db.json')
+        self.repository = RepositoryFactory().create_product_repository()
         self.products = self.repository.get_all()
-        self.parser = reqparse.RequestParser()
         
     @token_required
     def get(self, product_id=None):
-        args = self.parser.parse_args()
         category_filter = request.args.get('category')
 
         if category_filter:

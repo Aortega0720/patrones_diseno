@@ -1,12 +1,12 @@
 from flask_restful import Resource, reqparse
 from utils.auth import token_required
 from utils.identifiers import next_id
-from utils.repositories import CategoryRepository
+from utils.repository_factory import RepositoryFactory
 
 class CategoriesResource(Resource):
     def __init__(self):
 
-        self.repository = CategoryRepository('db.json')
+        self.repository = RepositoryFactory().create_category_repository()
         self.categories_data = self.repository.get_all()
         self.parser = reqparse.RequestParser()
 

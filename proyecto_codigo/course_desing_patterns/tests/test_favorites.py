@@ -12,8 +12,8 @@ class FavoritesTests(unittest.TestCase):
         ]
         expected_favorites = [existing_favorites[1]]
 
-        with patch('endpoints.favorites.FavoriteRepository') as repository_factory:
-            repository = repository_factory.return_value
+        with patch('endpoints.favorites.RepositoryFactory') as repository_factory:
+            repository = repository_factory.return_value.create_favorite_repository.return_value
             repository.get_all.return_value = existing_favorites
             client = app.test_client()
             response = client.delete(

@@ -82,6 +82,14 @@ repositorios específicos. Estos repositorios usan `JsonStore` para leer y
 guardar el archivo JSON, de modo que las rutas no necesitan gestionar
 directamente la persistencia.
 
+## Creación de repositorios
+
+`RepositoryFactory` crea los repositorios y configura la ruta absoluta de
+`db.json` a partir de la ubicación del proyecto. Así, la API puede iniciarse
+desde otra carpeta sin depender del directorio actual. `app.py` no carga ese
+archivo durante el arranque porque el acceso a los datos queda a cargo de los
+repositorios.
+
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
     - **Path**: /auth

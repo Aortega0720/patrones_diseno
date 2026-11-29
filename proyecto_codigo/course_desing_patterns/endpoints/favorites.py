@@ -1,11 +1,11 @@
 from flask_restful import Resource, reqparse
 from utils.auth import token_required
-from utils.repositories import FavoriteRepository
+from utils.repository_factory import RepositoryFactory
 
 
 class FavoritesResource(Resource):
     def __init__(self):
-        self.repository = FavoriteRepository('db.json')
+        self.repository = RepositoryFactory().create_favorite_repository()
         self.favorites = self.repository.get_all()
 
     @token_required
