@@ -3,6 +3,7 @@ import json
 from flask import request
 from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
+from utils.identifiers import next_id
 
 class ProductsResource(Resource):
     def __init__(self):
@@ -40,7 +41,7 @@ class ProductsResource(Resource):
 
         args = parser.parse_args()
         new_product = {
-            'id': len(self.products) + 1,
+            'id': next_id(self.products),
             'name': args['name'],
             'category': args['category'],
             'price': args['price']

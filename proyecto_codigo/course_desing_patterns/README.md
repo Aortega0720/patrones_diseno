@@ -68,6 +68,13 @@ Los favoritos se almacenan en la colección `favorites` de `db.json`. La
 conexión a la base de datos puede actualizar y guardar esa colección al eliminar
 un favorito, conservando los productos y las categorías del mismo archivo.
 
+## Asignación de identificadores
+
+Los nuevos productos y categorías reciben un ID mayor que el máximo existente
+en su colección. Esto evita que los registros nuevos reutilicen un ID cuando
+hay huecos o identificadores repetidos. Los IDs duplicados que ya estén
+almacenados no se modifican automáticamente.
+
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
     - **Path**: /auth

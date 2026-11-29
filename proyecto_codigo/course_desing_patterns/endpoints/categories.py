@@ -2,6 +2,7 @@ from flask import request
 from flask_restful import Resource, reqparse
 from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
+from utils.identifiers import next_id
 
 class CategoriesResource(Resource):
     def __init__(self):
@@ -38,7 +39,7 @@ class CategoriesResource(Resource):
             return {'message': 'Category already exists'}, 400
 
         new_category = {
-                'id': len(self.categories_data) + 1,
+                'id': next_id(self.categories_data),
                 'name': new_category_name
         }
 
