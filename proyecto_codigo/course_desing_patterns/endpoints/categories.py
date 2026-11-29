@@ -1,10 +1,7 @@
-from flask import Flask, request
-from flask_restful import Resource, Api, reqparse
-import json
+from flask import request
+from flask_restful import Resource, reqparse
 from utils.database_connection import DatabaseConnection
-
-def is_valid_token(token):
-    return token == 'abcd1234'
+from utils.auth import token_required
 
 class CategoriesResource(Resource):
     def __init__(self):
@@ -15,13 +12,8 @@ class CategoriesResource(Resource):
         self.categories_data = self.db.get_categories()
         self.parser = reqparse.RequestParser()
 
+    @token_required
     def get(self, category_id=None):
-        token = request.headers.get('Authorization')
-        if not token:
-            return { 'message': 'Unauthorized acces token not found'}, 401
-        if not is_valid_token(token):
-           return { 'message': 'Unauthorized invalid token'}, 401
-
         if category_id is not None:
             category = next((p for p in self.categories_data if p['id'] == category_id), None)
             if category is not None:
@@ -31,13 +23,8 @@ class CategoriesResource(Resource):
          
         return self.categories_data 
 
+    @token_required
     def post(self):
-        token = request.headers.get('Authorization')
-        if not token:
-            return { 'message': 'Unauthorized acces token not found'}, 401
-        if not is_valid_token(token):
-           return { 'message': 'Unauthorized invalid token'}, 401
-
         self.parser.add_argument('name', type=str, required=True, help='Name of the category')
  
         args = self.parser.parse_args()
@@ -62,14 +49,8 @@ class CategoriesResource(Resource):
 
         return {'message': 'Category added successfully'}, 201
 
+    @token_required
     def delete(self):
-        token = request.headers.get('Authorization')
-        if not token:
-            return { 'message': 'Unauthorized acces token not found'}, 401
-        if not is_valid_token(token):
-           return { 'message': 'Unauthorized invalid token'}, 401
-
-        args = self.parser.parse_args()
         self.parser.add_argument('name', type=str, required=True, help='Name of the category')
         args = self.parser.parse_args()
         category_name = args['name']

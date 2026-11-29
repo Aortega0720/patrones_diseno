@@ -46,6 +46,20 @@ Certainly, here are the improved and corrected steps for your API endpoints:
 
 # Endpoints
 
+## Authentication flow
+
+Send a `POST` request to `/auth` with the demo credentials `student` and
+`desingp` to receive the demo token. Include that token in the `Authorization`
+header for product, category, and favorite endpoints. Requests without the
+token or with a different value receive HTTP `401`. This hard-coded token is
+only for the exercise and is not suitable for production use.
+
+## Category operations
+
+Category creation checks the `name` field of existing category records before
+adding a new one. Category deletion registers and parses the required `name`
+argument once, then removes the matching category by that name.
+
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
     - **Path**: /auth
