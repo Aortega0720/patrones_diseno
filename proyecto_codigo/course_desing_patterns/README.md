@@ -90,6 +90,17 @@ desde otra carpeta sin depender del directorio actual. `app.py` no carga ese
 archivo durante el arranque porque el acceso a los datos queda a cargo de los
 repositorios.
 
+## Capa de servicios
+
+Los servicios contienen las reglas de negocio de productos, categorías y
+favoritos. Los endpoints interpretan las solicitudes y convierten los
+resultados del servicio en respuestas HTTP; los servicios coordinan las
+operaciones con los repositorios.
+
+`ProductService`, `CategoryService` y `FavoriteService` permiten probar las
+reglas de negocio con repositorios temporales, sin modificar los datos reales
+del proyecto.
+
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
     - **Path**: /auth

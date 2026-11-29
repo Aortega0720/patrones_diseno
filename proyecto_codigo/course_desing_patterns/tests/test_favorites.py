@@ -10,11 +10,8 @@ class FavoritesTests(unittest.TestCase):
             {'user_id': 1, 'product_id': 10},
             {'user_id': 2, 'product_id': 20},
         ]
-        expected_favorites = [existing_favorites[1]]
-
-        with patch('endpoints.favorites.RepositoryFactory') as repository_factory:
-            repository = repository_factory.return_value.create_favorite_repository.return_value
-            repository.get_all.return_value = existing_favorites
+        with patch('endpoints.favorites.FavoriteService') as service_factory:
+            service = service_factory.return_value
             client = app.test_client()
             response = client.delete(
                 '/favorites',
@@ -23,7 +20,7 @@ class FavoritesTests(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 200)
-        repository.save_all.assert_called_once_with(expected_favorites)
+        service.remove.assert_called_once_with(1, 10)
 
     def test_delete_favorite_requires_authentication(self):
         response = app.test_client().delete(
