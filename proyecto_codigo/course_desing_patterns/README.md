@@ -75,6 +75,13 @@ en su colección. Esto evita que los registros nuevos reutilicen un ID cuando
 hay huecos o identificadores repetidos. Los IDs duplicados que ya estén
 almacenados no se modifican automáticamente.
 
+## Repositorios de datos
+
+Los endpoints delegan el acceso a productos, categorías y favoritos en
+repositorios específicos. Estos repositorios usan `JsonStore` para leer y
+guardar el archivo JSON, de modo que las rutas no necesitan gestionar
+directamente la persistencia.
+
 1. **Login**: Returns a fake token for authentication.
     - **Method**: POST
     - **Path**: /auth

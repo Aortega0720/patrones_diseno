@@ -1,17 +1,15 @@
 from flask_restful import Resource, reqparse
 import json
 from flask import request
-from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
 from utils.identifiers import next_id
+from utils.repositories import ProductRepository
 
 class ProductsResource(Resource):
     def __init__(self):
        
-        self.db = DatabaseConnection('db.json')
-        self.db.connect()
-
-        self.products = self.db.get_products()
+        self.repository = ProductRepository('db.json')
+        self.products = self.repository.get_all()
         self.parser = reqparse.RequestParser()
         
     @token_required
@@ -48,7 +46,7 @@ class ProductsResource(Resource):
         }
 
         self.products.append(new_product)
-        self.db.add_product(new_product)
+        self.repository.add(new_product)
         return {'mensaje': 'Product added', 'product': new_product}, 201
 
 

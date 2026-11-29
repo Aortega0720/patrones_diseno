@@ -1,18 +1,16 @@
 from flask_restful import Resource, reqparse
-from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
+from utils.repositories import FavoriteRepository
 
 
 class FavoritesResource(Resource):
     def __init__(self):
-        self.db = DatabaseConnection('db.json')
-        self.db.connect()
-
-        self.favorites = self.db.get_favorites()
+        self.repository = FavoriteRepository('db.json')
+        self.favorites = self.repository.get_all()
 
     @token_required
     def get(self):
-        return self.db.get_favorites(), 200
+        return self.repository.get_all(), 200
 
     @token_required
     def post(self):
@@ -26,7 +24,7 @@ class FavoritesResource(Resource):
         }
 
         self.favorites.append(new_favorite)
-        self.db.add_favorite(new_favorite)
+        self.repository.add(new_favorite)
         return {'message': 'Product added to favorites', 'favorite': new_favorite}, 201
 
     @token_required
@@ -42,6 +40,6 @@ class FavoritesResource(Resource):
         # Encuentra y elimina el producto de favoritos
         self.favorites = [favorite for favorite in self.favorites
                           if not (favorite['user_id'] == user_id and favorite['product_id'] == product_id)]
-        self.db.save_favorites(self.favorites)
+        self.repository.save_all(self.favorites)
 
         return {'message': 'Product removed from favorites'}, 200

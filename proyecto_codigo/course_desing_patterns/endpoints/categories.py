@@ -1,16 +1,13 @@
-from flask import request
 from flask_restful import Resource, reqparse
-from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
 from utils.identifiers import next_id
+from utils.repositories import CategoryRepository
 
 class CategoriesResource(Resource):
     def __init__(self):
 
-        self.db = DatabaseConnection('db.json')
-        self.db.connect()
-
-        self.categories_data = self.db.get_categories()
+        self.repository = CategoryRepository('db.json')
+        self.categories_data = self.repository.get_all()
         self.parser = reqparse.RequestParser()
 
     @token_required
@@ -46,7 +43,7 @@ class CategoriesResource(Resource):
         categories.append(new_category)
         self.categories_data = categories
         
-        self.db.add_category(new_category)
+        self.repository.add(new_category)
 
         return {'message': 'Category added successfully'}, 201
 
@@ -66,7 +63,7 @@ class CategoriesResource(Resource):
         else:
             categories = [cat for cat in self.categories_data if cat["name"] != category_name]
             self.categories_data = categories
-            self.db.remove_category(category_name)
+            self.repository.remove_by_name(category_name)
 
             return {'message': 'Category removed successfully'}, 200
 
