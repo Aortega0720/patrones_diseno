@@ -7,7 +7,7 @@ DEMO_TOKEN = 'abcd12345'
 
 
 def token_required(function):
-    """Reject requests without the demo token before calling the resource method."""
+    """Rechaza las solicitudes sin el token de demostración antes de ejecutar el método del recurso."""
     @wraps(function)
     def wrapper(*args, **kwargs):
         token = request.headers.get('Authorization')
