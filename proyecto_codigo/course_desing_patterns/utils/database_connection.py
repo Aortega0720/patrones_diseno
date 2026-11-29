@@ -72,6 +72,15 @@ class DatabaseConnection:
         else:
             print("Error: something went wrong adding the favorite product")
 
+    def save_favorites(self, favorites):
+        if self.data is None:
+            print("Error: something went wrong saving favorite products")
+            return
+
+        self.data['favorites'] = favorites
+        with open(self.json_file_path, 'w') as json_file:
+            json.dump(self.data, json_file, indent=4)
+
 
 
 

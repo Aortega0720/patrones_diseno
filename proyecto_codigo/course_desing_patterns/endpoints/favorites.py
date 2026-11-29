@@ -1,12 +1,11 @@
 from flask_restful import Resource, reqparse
-import json
 from utils.database_connection import DatabaseConnection
 from utils.auth import token_required
 
 
 class FavoritesResource(Resource):
     def __init__(self):
-        self.db = DatabaseConnection('favorites.json')
+        self.db = DatabaseConnection('db.json')
         self.db.connect()
 
         self.favorites = self.db.get_favorites()
