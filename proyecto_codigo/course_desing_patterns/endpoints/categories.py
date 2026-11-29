@@ -34,7 +34,7 @@ class CategoriesResource(Resource):
             return {'message': 'Category name is required'}, 400
 
         categories = self.categories_data
-        if new_category_name in categories:
+        if any(category['name'] == new_category_name for category in categories):
             return {'message': 'Category already exists'}, 400
 
         new_category = {
@@ -63,7 +63,7 @@ class CategoriesResource(Resource):
         if category_to_remove is None:
             return {'message': 'Category not found'}, 404
         else:
-            categories = [cat for cat in self.categories_data if cat["name"] != category_to_remove]
+            categories = [cat for cat in self.categories_data if cat["name"] != category_name]
             self.categories_data = categories
             self.db.remove_category(category_name)
 
